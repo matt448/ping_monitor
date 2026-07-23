@@ -2,6 +2,8 @@
 
 A Windows desktop application for monitoring the reachability and latency of one or more IPv4 or IPv6 addresses.
 
+![Ping Monitor application window](images/Screenshot1.png)
+
 ## Features
 
 - Add and remove IP address targets.
