@@ -13,6 +13,7 @@ public sealed class TargetViewModel : ObservableObject
     private readonly Dispatcher _dispatcher;
     private readonly TimeSpan _retentionWindow;
     private readonly DateTimeAxis _timeAxis;
+    private readonly LinearAxis _latencyAxis;
     private readonly LineSeries _lineSeries;
     private readonly List<RectangleAnnotation> _failureAnnotations = new();
     private readonly TimeSpan _failureSliceWidth = TimeSpan.FromSeconds(1);
@@ -45,7 +46,8 @@ public sealed class TargetViewModel : ObservableObject
 
         PlotModel = new PlotModel
         {
-            Background = OxyColors.White
+            Background = OxyColors.White,
+            Padding = new OxyThickness(8, 8, 8, 0)
         };
 
         _timeAxis = new DateTimeAxis
@@ -59,12 +61,15 @@ public sealed class TargetViewModel : ObservableObject
 
         PlotModel.Axes.Add(_timeAxis);
 
-        PlotModel.Axes.Add(new LinearAxis
+        _latencyAxis = new LinearAxis
         {
             Position = AxisPosition.Left,
             Title = "ms",
-            Minimum = 0
-        });
+            Minimum = 0,
+            Maximum = 1
+        };
+
+        PlotModel.Axes.Add(_latencyAxis);
 
         PlotModel.Series.Add(_lineSeries);
         UpdateTimeAxis();
@@ -222,11 +227,13 @@ public sealed class TargetViewModel : ObservableObject
         {
             AverageLatency = "-";
             MaxLatency = "-";
+            _latencyAxis.Maximum = 1;
             return;
         }
 
         var average = values.Average();
         var max = values.Max();
+        _latencyAxis.Maximum = Math.Max(1, max * 1.1);
         AverageLatency = $"{average:F0} ms";
         MaxLatency = $"{max:F0} ms";
     }

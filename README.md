@@ -9,7 +9,8 @@ A Windows desktop application for monitoring the reachability and latency of one
 - Add and remove IP address targets.
 - Probe each target once per second with a one-second timeout.
 - View current status plus latest, average, and maximum latency.
-- Inspect latency history on an interactive chart with 5-, 15-, 30-, and 60-minute display windows.
+- Inspect latency history on compact, interactive charts with 5-, 15-, 30-, and 60-minute display windows.
+- Automatically scale each chart's vertical axis to the selected window's data, keeping a zero baseline and headroom above the maximum.
 - Restore monitored targets after restarting the application.
 
 ## Requirements

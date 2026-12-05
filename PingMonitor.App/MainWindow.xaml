@@ -89,39 +89,40 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type viewModels:TargetViewModel}">
                         <Border Margin="0,0,0,12"
-                                Padding="12"
+                                Padding="12,4,12,2"
                                 CornerRadius="12"
                                 BorderThickness="1"
                                 BorderBrush="#FFE0E5EC"
                                 Background="White">
                             <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="220" />
+                                    <RowDefinition Height="212" />
                                 </Grid.RowDefinitions>
 
-                                <Grid Grid.Row="0" Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Row="0"
+                                           Margin="0,0,0,4"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Text="{Binding Address}" />
 
-                                    <TextBlock Grid.Column="0"
-                                               VerticalAlignment="Center"
-                                               FontSize="18"
-                                               FontWeight="Bold"
-                                               Text="{Binding Address}" />
+                                <Button Grid.Row="1"
+                                        Grid.Column="1"
+                                        Margin="12,0,0,4"
+                                        Width="88"
+                                        Height="24"
+                                        Content="Remove"
+                                        Command="{Binding DataContext.RemoveTargetCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding}" />
 
-                                    <Button Grid.Column="1"
-                                            Width="88"
-                                            Height="30"
-                                            Content="Remove"
-                                            Command="{Binding DataContext.RemoveTargetCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                            CommandParameter="{Binding}" />
-                                </Grid>
-
-                                <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+                                <WrapPanel Grid.Row="1"
+                                           Margin="0,0,0,4"
+                                           VerticalAlignment="Center">
                                     <TextBlock Margin="0,0,18,0" Text="Status:" FontWeight="SemiBold" />
                                     <TextBlock Margin="0,0,24,0" Text="{Binding Status}" />
 
@@ -139,6 +140,7 @@
                                 </WrapPanel>
 
                                 <oxy:PlotView Grid.Row="2"
+                                              Grid.ColumnSpan="2"
                                               Model="{Binding PlotModel}"
                                               Controller="{Binding PlotController}"
                                               PreviewMouseWheel="OnPlotPreviewMouseWheel" />
